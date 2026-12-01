@@ -547,7 +547,8 @@
           </div>
         </div>
 
-        <button onclick="registrarCaucion()" style="margin-top:12px">Registrar colocación</button>
+        <button id="btnRegistrarCau" onclick="registrarCaucion()" style="margin-top:12px">Registrar colocación</button>
+        <button id="btnCancelarCau" class="btn-secondary" onclick="cancelarEdicionCaucion()" style="margin-top:6px;display:none">✕ Cancelar edición</button>
         <button class="btn-secondary" onclick="abrirConfigBrokers()" style="margin-top:6px">⚙ Configurar comisiones por broker</button>
       </div>
     </div>
@@ -555,13 +556,16 @@
     <!-- DERECHA: Historial + Resumen -->
     <div>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
           <h1 style="margin:0">Historial de Colocaciones</h1>
-          <div style="display:flex;gap:6px">
-            <button class="btn-secondary" onclick="exportarCaucionesTXT()" style="margin:0;width:auto;padding:6px 12px;font-size:12px">Exportar TXT</button>
-            <button class="btn-secondary" onclick="borrarTodasCauciones()" style="margin:0;width:auto;padding:6px 12px;font-size:12px">Borrar todo</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn-secondary" onclick="exportarCaucionesTXT()" style="margin:0;width:auto;padding:6px 10px;font-size:12px">↓ TXT planilla</button>
+            <button class="btn-secondary" onclick="exportarCaucionesJSON()" style="margin:0;width:auto;padding:6px 10px;font-size:12px">💾 Respaldo</button>
+            <button class="btn-secondary" onclick="document.getElementById('cauImportFile').click()" style="margin:0;width:auto;padding:6px 10px;font-size:12px">📂 Importar</button>
+            <button class="btn-secondary" onclick="borrarTodasCauciones()" style="margin:0;width:auto;padding:6px 10px;font-size:12px">Borrar todo</button>
           </div>
         </div>
+        <input type="file" id="cauImportFile" accept=".json" style="display:none" onchange="importarCaucionesJSON(event)">
 
         <div class="cau-resumen-grid">
           <div class="cau-resumen-item">
@@ -595,7 +599,7 @@
               <col style="width:120px">
               <col style="width:95px">
               <col style="width:120px">
-              <col style="width:40px">
+              <col style="width:72px">
             </colgroup>
             <thead>
               <tr>
@@ -1924,13 +1928,15 @@ ${lineaPlanilla}
       netoEl.className = "cau-prev-neto " + (neto >= 0 ? "ok" : "bad");
     }
 
-    // ── Registrar ──────────────────────────────────────────────────────
+    // ── Registrar / Editar ─────────────────────────────────────────────
+    let cauEditandoId = null;
+
     function registrarCaucion() {
       const fecha  = document.getElementById("cauFecha").value;
       const { tna, plazo, monto, broker } = cauGetInputs();
-      if (!fecha)                        { mostrarToast("Ingresá una fecha.", "error"); return; }
-      if (!isFinite(tna) || tna <= 0)   { mostrarToast("Ingresá una TNA válida.", "error"); return; }
-      if (!isFinite(monto) || monto <= 0){ mostrarToast("Ingresá un monto válido.", "error"); return; }
+      if (!fecha)                         { mostrarToast("Ingresá una fecha.", "error"); return; }
+      if (!isFinite(tna) || tna <= 0)    { mostrarToast("Ingresá una TNA válida.", "error"); return; }
+      if (!isFinite(monto) || monto <= 0) { mostrarToast("Ingresá un monto válido.", "error"); return; }
 
       const interes  = monto * (tna / 100) / 365 * plazo;
       const comision = parseFloat(document.getElementById("cauComision").value) || 0;
@@ -1939,16 +1945,52 @@ ${lineaPlanilla}
       const neto     = interes - comision - iva - derechos;
       const retirar  = monto + neto;
 
-      const op = { id: Date.now(), fecha, broker, tna, plazo, monto, interes, comision, iva, derechos, neto, retirar };
       const ops = getCauOps();
-      ops.push(op);
+      if (cauEditandoId !== null) {
+        const idx = ops.findIndex(o => o.id === cauEditandoId);
+        if (idx !== -1) ops[idx] = { ...ops[idx], fecha, broker, tna, plazo, monto, interes, comision, iva, derechos, neto, retirar };
+        mostrarToast("Colocación actualizada.", "ok");
+        _resetFormCaucion();
+      } else {
+        ops.push({ id: Date.now(), fecha, broker, tna, plazo, monto, interes, comision, iva, derechos, neto, retirar });
+        mostrarToast("Colocación registrada.", "ok");
+        document.getElementById("cauTNA").value   = "";
+        document.getElementById("cauMonto").value = "";
+        recalcCaucion();
+      }
       saveCauOps(ops);
+      renderCaucionTabla();
+    }
 
-      mostrarToast("Colocación registrada.", "ok");
+    function editarCaucion(id) {
+      const op = getCauOps().find(o => o.id === id);
+      if (!op) return;
+      cauEditandoId = id;
+      document.getElementById("cauFecha").value    = op.fecha;
+      document.getElementById("cauBroker").value   = op.broker;
+      document.getElementById("cauTNA").value      = op.tna;
+      document.getElementById("cauPlazo").value    = op.plazo;
+      document.getElementById("cauMonto").value    = op.monto;
+      document.getElementById("cauComision").value = op.comision.toFixed(2);
+      document.getElementById("cauDerechos").value = op.derechos.toFixed(2);
+      recalcCaucionFinal();
+      document.getElementById("btnRegistrarCau").textContent = "Actualizar colocación";
+      document.getElementById("btnCancelarCau").style.display = "block";
+      document.getElementById("cauFecha").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function cancelarEdicionCaucion() {
+      _resetFormCaucion();
+    }
+
+    function _resetFormCaucion() {
+      cauEditandoId = null;
       document.getElementById("cauTNA").value   = "";
       document.getElementById("cauMonto").value = "";
+      document.getElementById("cauFecha").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("btnRegistrarCau").textContent = "Registrar colocación";
+      document.getElementById("btnCancelarCau").style.display = "none";
       recalcCaucion();
-      renderCaucionTabla();
     }
 
     // ── Tabla + Resumen ────────────────────────────────────────────────
@@ -1984,7 +2026,10 @@ ${lineaPlanilla}
             <td style="text-align:right">$ ${fmtMoneyARS(op.monto)}</td>
             <td style="text-align:right" class="${nc}">$ ${fmtMoneyARS(op.neto)}</td>
             <td style="text-align:right">$ ${fmtMoneyARS(op.retirar)}</td>
-            <td><button onclick="eliminarCaucion(${op.id})" style="margin:0;padding:3px 8px;font-size:11px;width:auto;background:var(--btn-sec)">✕</button></td>
+            <td style="white-space:nowrap">
+              <button onclick="editarCaucion(${op.id})" style="margin:0;padding:3px 7px;font-size:11px;width:auto;background:var(--btn-sec)" title="Editar">✎</button>
+              <button onclick="eliminarCaucion(${op.id})" style="margin:0 0 0 3px;padding:3px 7px;font-size:11px;width:auto;background:var(--btn-sec)" title="Eliminar">✕</button>
+            </td>
           </tr>`;
         }).join("");
 
@@ -2042,6 +2087,40 @@ ${lineaPlanilla}
       a.click();
       URL.revokeObjectURL(url);
       mostrarToast("TXT exportado.", "ok");
+    }
+
+    // ── Respaldo JSON ──────────────────────────────────────────────────
+    function exportarCaucionesJSON() {
+      const ops = getCauOps();
+      if (!ops.length) { mostrarToast("No hay colocaciones para exportar.", "error"); return; }
+      const blob = new Blob([JSON.stringify(ops, null, 2)], { type: "application/json;charset=utf-8" });
+      const url  = URL.createObjectURL(blob);
+      const a    = Object.assign(document.createElement("a"), { href: url, download: "cauciones_respaldo_" + new Date().toISOString().slice(0, 10) + ".json" });
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast("Respaldo exportado.", "ok");
+    }
+
+    function importarCaucionesJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) throw new Error();
+          const existing    = getCauOps();
+          const existingIds = new Set(existing.map(o => o.id));
+          const nuevos      = data.filter(o => o.id && o.fecha && o.monto && !existingIds.has(o.id));
+          saveCauOps([...existing, ...nuevos]);
+          renderCaucionTabla();
+          mostrarToast(`Importados ${nuevos.length} registros nuevos.`, "ok", 4000);
+        } catch {
+          mostrarToast("Archivo inválido. Usá un respaldo JSON de Cauciones.", "error");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
     }
 
     // ── Configuración de brokers ───────────────────────────────────────
