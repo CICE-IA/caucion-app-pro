@@ -1356,15 +1356,17 @@
           const data = JSON.parse(e.target.result);
           if (!data || !Array.isArray(data.operaciones)) throw new Error("Formato inválido");
           const n = data.operaciones.length;
+          const existingIds = new Set(getOperaciones().map(o => o.id));
+          const nuevas = data.operaciones.filter(o => !existingIds.has(o.id));
           mostrarModal({
-            titulo: "¿Importar respaldo?",
-            msg: `El archivo contiene <b>${n}</b> operación${n !== 1 ? "es" : ""} (exportado el ${fmtFechaHora(data.fechaExportacion)}).<br><br>Esto reemplazará todas las operaciones actuales.`,
+            titulo: "¿Importar operaciones?",
+            msg: `El archivo contiene <b>${n}</b> operación${n !== 1 ? "es" : ""}.<br>Se agregarán <b>${nuevas.length}</b> nuevas (las duplicadas se omiten).<br>Las operaciones actuales no se borran.`,
             labelConfirm: "Importar",
             onConfirm: () => {
-              saveOperaciones(data.operaciones);
+              saveOperaciones([...getOperaciones(), ...nuevas]);
               cancelarEdicion();
               renderOperaciones();
-              mostrarToast(`Respaldo importado: ${n} operaciones`, "ok", 3000);
+              mostrarToast(`${nuevas.length} operaciones agregadas`, "ok", 3000);
             }
           });
         } catch {
