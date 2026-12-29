@@ -259,6 +259,108 @@
       text-align: right; border-radius: 6px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text);
     }
+    /* ── Calculadora Riesgo AL30 ──────────────────────────────── */
+    .riesgo-panel{background:#0e1116;min-height:100%}
+    .riesgo-panel button{all:unset;cursor:pointer;box-sizing:border-box}
+    .riesgo-panel label{all:unset;font-size:12.5px;color:#8b98a7;display:block}
+    .riesgo-panel input[type=number]{all:unset;box-sizing:border-box;width:100%;background:#1c232d;border:1px solid #2a333f;border-radius:10px;color:#e6edf3;font-size:17px;padding:11px 12px;font-variant-numeric:tabular-nums;transition:border-color .15s}
+    .riesgo-panel input[type=number]:focus{border-color:#2f81f7}
+    .riesgo-panel input::-webkit-outer-spin-button,.riesgo-panel input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .riesgo-panel{--r-bg:#0e1116;--r-panel:#161b22;--r-panel2:#1c232d;--r-line:#2a333f;--r-txt:#e6edf3;--r-muted:#8b98a7;--r-accent:#2f81f7;--r-green:#2ea043;--r-green-soft:#193d26;--r-red:#e5534b;--r-red-soft:#3d1a18;--r-amber:#d29922;--r-radius:14px}
+    .riesgo-panel .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+    .riesgo-panel header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+    .riesgo-panel header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;color:var(--r-txt)}
+    .riesgo-panel header .dot{width:9px;height:9px;border-radius:50%;background:var(--r-green);box-shadow:0 0 8px var(--r-green)}
+    .riesgo-panel .sub{color:var(--r-muted);font-size:12.5px;margin:2px 0 16px}
+    .riesgo-panel .card{background:var(--r-panel);border:1px solid var(--r-line);border-radius:var(--r-radius);padding:14px;margin-bottom:12px}
+    .riesgo-panel .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--r-muted);margin:0 0 12px;font-weight:600}
+    .riesgo-panel .row{display:flex;gap:10px;margin-bottom:10px}
+    .riesgo-panel .row:last-child{margin-bottom:0}
+    .riesgo-panel .field{flex:1;display:flex;flex-direction:column;gap:6px}
+    .riesgo-panel .toggle{display:flex;background:var(--r-panel2);border:1px solid var(--r-line);border-radius:10px;padding:3px;gap:3px}
+    .riesgo-panel .toggle button{flex:1;background:transparent;color:var(--r-muted);font-size:14px;font-weight:600;padding:9px 4px;border-radius:8px;transition:all .15s}
+    .riesgo-panel .toggle button.on{background:var(--r-accent);color:#fff}
+    .riesgo-panel .toggle.dir button.long.on{background:var(--r-green)}
+    .riesgo-panel .toggle.dir button.short.on{background:var(--r-red)}
+    .riesgo-panel .mults{display:flex;gap:6px;margin-top:2px}
+    .riesgo-panel .mults button{flex:1;background:var(--r-panel2);border:1px solid var(--r-line);color:var(--r-muted);border-radius:9px;padding:9px 2px;font-size:13px;font-weight:600}
+    .riesgo-panel .mults button.on{background:var(--r-accent);color:#fff;border-color:var(--r-accent)}
+    .riesgo-panel .mults button small{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:1px}
+    .riesgo-panel .hint{font-size:11.5px;color:var(--r-muted);line-height:1.45;margin-top:8px}
+    .riesgo-panel .hint b{color:var(--r-amber)}
+    .riesgo-panel details{margin-bottom:12px}
+    .riesgo-panel details summary{list-style:none;cursor:pointer;background:var(--r-panel);border:1px solid var(--r-line);border-radius:var(--r-radius);padding:12px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--r-muted);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+    .riesgo-panel details summary::-webkit-details-marker{display:none}
+    .riesgo-panel details[open] summary{border-radius:var(--r-radius) var(--r-radius) 0 0;border-bottom:0}
+    .riesgo-panel details .card{border-radius:0 0 var(--r-radius) var(--r-radius);margin-bottom:0;border-top:0}
+    .riesgo-panel .chev{transition:transform .2s}
+    .riesgo-panel details[open] .chev{transform:rotate(180deg)}
+    .riesgo-panel .result{background:linear-gradient(160deg,#17202b,#121820);border:1px solid var(--r-line)}
+    .riesgo-panel .big{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}
+    .riesgo-panel .big .n{font-size:34px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--r-txt)}
+    .riesgo-panel .big .u{font-size:13px;color:var(--r-muted)}
+    .riesgo-panel .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:10px;overflow:hidden}
+    .riesgo-panel .cell{background:var(--r-panel);padding:11px 12px}
+    .riesgo-panel .cell .k{font-size:11px;color:var(--r-muted);margin-bottom:3px}
+    .riesgo-panel .cell .v{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--r-txt)}
+    .riesgo-panel .cell .v.red{color:var(--r-red)}
+    .riesgo-panel .cell .v.green{color:var(--r-green)}
+    .riesgo-panel .targets{margin-top:12px}
+    .riesgo-panel .targets .k{font-size:11px;color:var(--r-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+    .riesgo-panel .trow{display:flex;justify-content:space-between;padding:8px 10px;background:var(--r-panel);border:1px solid var(--r-line);border-radius:8px;margin-bottom:6px;font-size:14px}
+    .riesgo-panel .trow .rr{color:var(--r-muted);font-weight:600}
+    .riesgo-panel .trow .px{font-weight:700;font-variant-numeric:tabular-nums;color:var(--r-txt)}
+    .riesgo-panel .trow .pz{color:var(--r-green);font-size:12.5px;font-variant-numeric:tabular-nums}
+    .riesgo-panel .warn{background:var(--r-red-soft);border:1px solid var(--r-red);color:#ffb3ae;font-size:12px;padding:9px 11px;border-radius:9px;margin-top:10px;line-height:1.4;display:none}
+    .riesgo-panel .warn.show{display:block}
+    .riesgo-panel .foot{color:var(--r-muted);font-size:11px;text-align:center;margin-top:18px;line-height:1.5}
+    .riesgo-panel .save-pill{font-size:10.5px;color:var(--r-green);opacity:0;transition:opacity .3s;margin-left:auto}
+    .riesgo-panel .save-pill.show{opacity:1}
+    .riesgo-panel .regBtn{width:100%;margin-top:12px;background:var(--r-green);color:#fff;border-radius:10px;padding:12px;font-size:14px;font-weight:700}
+    .riesgo-panel .regBtn:disabled{background:var(--r-panel2);color:var(--r-muted);cursor:not-allowed}
+    .riesgo-panel .log h2{display:flex;justify-content:space-between;align-items:center}
+    .riesgo-panel .logdate{font-size:10.5px;color:var(--r-muted);text-transform:none;letter-spacing:0;font-weight:400}
+    .riesgo-panel .logsum{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+    .riesgo-panel .logsum>div{background:var(--r-panel);padding:9px 6px;text-align:center}
+    .riesgo-panel .logsum .k{display:block;font-size:10px;color:var(--r-muted);margin-bottom:3px}
+    .riesgo-panel .logsum>div>span:not(.k){font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--r-txt)}
+    .riesgo-panel .logsum .v.green{color:var(--r-green)}
+    .riesgo-panel .logsum .v.red{color:var(--r-red)}
+    .riesgo-panel .entry{background:var(--r-panel2);border:1px solid var(--r-line);border-radius:10px;padding:10px;margin-bottom:8px}
+    .riesgo-panel .entry .top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+    .riesgo-panel .badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+    .riesgo-panel .badge.long{background:var(--r-green-soft);color:#5fd97a}
+    .riesgo-panel .badge.short{background:var(--r-red-soft);color:#ff8a82}
+    .riesgo-panel .entry .plazo{font-size:11px;color:var(--r-muted)}
+    .riesgo-panel .entry .time{font-size:11px;color:var(--r-muted);margin-left:auto}
+    .riesgo-panel .entry .det{font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--r-txt)}
+    .riesgo-panel .entry .det b{font-variant-numeric:tabular-nums}
+    .riesgo-panel .entry .close{display:flex;gap:6px;margin-top:8px}
+    .riesgo-panel .entry .close input[type=number]{flex:1;min-width:0;background:var(--r-bg);border:1px solid var(--r-line);border-radius:8px;color:var(--r-txt);padding:8px 10px;font-size:14px;width:auto}
+    .riesgo-panel .entry .close button{background:var(--r-accent);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px}
+    .riesgo-panel .entry .res{margin-top:8px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;color:var(--r-txt)}
+    .riesgo-panel .entry .res.win{color:var(--r-green)}
+    .riesgo-panel .entry .res.loss{color:var(--r-red)}
+    .riesgo-panel .del{color:var(--r-muted);font-size:14px;padding:0 2px;line-height:1}
+    .riesgo-panel .editb{color:var(--r-accent);font-size:13px;padding:0 4px}
+    .riesgo-panel .emptylog{color:var(--r-muted);font-size:12.5px;text-align:center;padding:14px 4px;line-height:1.5}
+    .riesgo-panel .clearBtn{width:100%;margin-top:4px;background:transparent;border:1px solid var(--r-line);color:var(--r-muted);border-radius:9px;padding:9px;font-size:12px}
+    .riesgo-panel .clearBtn.armed{border-color:var(--r-red);color:var(--r-red)}
+    .riesgo-panel .costs{margin-top:12px;border:1px solid var(--r-line);border-radius:10px;overflow:hidden}
+    .riesgo-panel .costrow{display:flex;justify-content:space-between;padding:10px 12px;background:var(--r-panel);font-size:13px;border-bottom:1px solid var(--r-line)}
+    .riesgo-panel .costrow:last-child{border-bottom:0}
+    .riesgo-panel .costrow>span:first-child{color:var(--r-muted)}
+    .riesgo-panel .costrow .cv{font-weight:700;font-variant-numeric:tabular-nums;color:var(--r-amber)}
+    #rPosBox:empty{display:none}
+    #rPosBox{position:fixed;top:8px;right:8px;z-index:100;width:300px;max-width:calc(100vw - 16px)}
+    .riesgo-panel .posbox{border:1px solid var(--r-line);border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--r-line);background:var(--r-panel2);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+    .riesgo-panel .posbox.long{border-left-color:var(--r-green)}
+    .riesgo-panel .posbox.short{border-left-color:var(--r-red)}
+    .riesgo-panel .posbox .postop{font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;color:var(--r-txt)}
+    .riesgo-panel .posbox .postop b{font-variant-numeric:tabular-nums}
+    .riesgo-panel .posbox .posstop{font-size:12.5px;color:var(--r-muted);line-height:1.4}
+    .riesgo-panel .posbox .posstop b{color:var(--r-amber);font-variant-numeric:tabular-nums}
+
     .cau-modal-overlay {
       display: none; position: fixed; inset: 0; z-index: 1000;
       background: rgba(0,0,0,0.65); align-items: center; justify-content: center;
@@ -271,6 +373,7 @@
   <div class="app-tabs-nav">
     <button class="app-tab active" data-tab="trading" onclick="switchTab('trading')">📊 Trading</button>
     <button class="app-tab" data-tab="cauciones" onclick="switchTab('cauciones')">🏦 Cauciones</button>
+    <button class="app-tab" data-tab="riesgo" onclick="switchTab('riesgo')">🎯 Riesgo AL30</button>
   </div>
 
   <div class="app-tabs-panel active" id="panel-trading">
@@ -623,6 +726,163 @@
 
   </div><!-- /caucion-layout -->
   </div><!-- /panel-cauciones -->
+
+  <!-- ═══════════════════ RIESGO AL30 PANEL ═══════════════════ -->
+  <div class="app-tabs-panel" id="panel-riesgo">
+  <div class="riesgo-panel">
+  <div class="wrap">
+    <header>
+      <span class="dot"></span>
+      <h1>Riesgo AL30</h1>
+      <span class="save-pill" id="savePill">guardado ✓</span>
+    </header>
+    <div class="sub">Tamaño de posición para que el stop te cueste siempre lo mismo. Pensado para CI, 5 min.</div>
+    <div id="rPosBox"></div>
+
+    <div class="card">
+      <h2>La operación</h2>
+      <div class="row">
+        <div class="field">
+          <label>Plazo</label>
+          <div class="toggle" id="plazo">
+            <button data-v="CI" class="on">CI</button>
+            <button data-v="24">24hs</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <div class="toggle dir" id="dir">
+            <button data-v="long" class="long on">Long</button>
+            <button data-v="short" class="short">Short</button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Precio de entrada (entero, como el bróker: 88170)</label>
+          <input type="number" id="entry" inputmode="numeric" step="1" placeholder="88170">
+        </div>
+      </div>
+      <div class="field">
+        <label>Stop = múltiplo del ATR <span id="atrLbl" style="color:#8b98a7"></span></label>
+        <div class="mults" id="mults">
+          <button data-m="1">1× <small>al borde</small></button>
+          <button data-m="1.5" class="on">1,5× <small>recomendado</small></button>
+          <button data-m="2">2× <small>amplio</small></button>
+          <button data-m="manual">Manual</button>
+        </div>
+      </div>
+      <div class="row" id="manualRow" style="display:none;margin-top:10px">
+        <div class="field">
+          <label>Stop manual (centavos)</label>
+          <input type="number" id="manualCent" inputmode="numeric" step="1" placeholder="130">
+        </div>
+      </div>
+      <div class="field" style="margin-top:4px">
+        <label>Dimensionar por</label>
+        <div class="toggle" id="modo">
+          <button data-v="cantidad" class="on">Cantidad</button>
+          <button data-v="riesgo">Riesgo $</button>
+        </div>
+      </div>
+      <div class="row" id="cantidadRow" style="margin-top:10px">
+        <div class="field">
+          <label>Cantidad (nominales)</label>
+          <input type="number" id="cantidad" inputmode="numeric" step="1000" placeholder="1000">
+        </div>
+      </div>
+      <div class="row" id="riesgoRow" style="display:none;margin-top:10px">
+        <div class="field">
+          <label>Riesgo máximo ($)</label>
+          <input type="number" id="riesgo" inputmode="numeric" step="100" placeholder="1000">
+        </div>
+      </div>
+    </div>
+
+    <div class="card result">
+      <h2>Resultado</h2>
+      <div class="big">
+        <span class="n" id="nominales">—</span>
+        <span class="u">nominales</span>
+      </div>
+      <div class="rgrid">
+        <div class="cell"><div class="k">Distancia de stop</div><div class="v" id="stopCentOut">—</div></div>
+        <div class="cell"><div class="k">Nivel de stop</div><div class="v red" id="stopLvlOut">—</div></div>
+        <div class="cell"><div class="k">Pérdida al stop</div><div class="v red" id="lossOut">—</div></div>
+        <div class="cell"><div class="k">Monto operado</div><div class="v" id="montoOut">—</div></div>
+      </div>
+      <div class="costs" id="costs">
+        <div class="costrow"><span>Comisión ida y vuelta</span><span class="cv" id="comOut">—</span></div>
+        <div class="costrow"><span>Cubrís comisiones a los</span><span class="cv" id="beOut">—</span></div>
+      </div>
+      <div class="targets">
+        <div class="k">Objetivos por relación riesgo/beneficio</div>
+        <div class="trow"><span class="rr">1 : 1</span><span class="px" id="t1">—</span><span class="pz" id="t1p">—</span></div>
+        <div class="trow"><span class="rr">1 : 2</span><span class="px" id="t2">—</span><span class="pz" id="t2p">—</span></div>
+        <div class="trow"><span class="rr">1 : 3</span><span class="px" id="t3">—</span><span class="pz" id="t3p">—</span></div>
+      </div>
+      <div class="warn" id="warn"></div>
+      <button class="regBtn" id="regBtn" disabled>+ Registrar esta orden</button>
+    </div>
+
+    <div class="card log">
+      <h2>Registro de órdenes <span class="logdate" id="logDate"></span></h2>
+      <div class="logsum">
+        <div><span class="k">Ops</span><span id="sumCount">0</span></div>
+        <div><span class="k">Abiertas</span><span id="sumOpen">0</span></div>
+        <div><span class="k">P&amp;L del día</span><span id="sumPnl" class="v">$0</span></div>
+        <div><span class="k">Aciertos</span><span id="sumWin">—</span></div>
+      </div>
+      <div id="logList"></div>
+      <button class="clearBtn" id="clearLog">Vaciar registro</button>
+    </div>
+
+    <details id="cfg">
+      <summary>Configuración <span class="chev">▾</span></summary>
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label>ATR CI (centavos)</label>
+            <input type="number" id="atrCI" inputmode="decimal" step="0.01" value="85.72">
+          </div>
+          <div class="field">
+            <label>ATR 24hs (centavos)</label>
+            <input type="number" id="atr24" inputmode="decimal" step="0.01" value="82.32">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Comisión por punta (% del monto)</label>
+            <input type="number" id="com" inputmode="decimal" step="0.01" placeholder="tu % real">
+          </div>
+        </div>
+        <h2 style="margin-top:16px">Calibración del centavo</h2>
+        <div class="row">
+          <div class="field">
+            <label>Con estos nominales…</label>
+            <input type="number" id="calNom" inputmode="numeric" step="1000" value="1000">
+          </div>
+          <div class="field">
+            <label>…1 centavo = $</label>
+            <input type="number" id="calVal" inputmode="decimal" step="0.5" value="10">
+          </div>
+        </div>
+        <div class="hint">
+          <b>Calibrado con tu orden real:</b> 1.000 nominales a precio 88.170 dieron un monto de $881.700.
+          Eso confirma que el precio cotiza por cada 100 nominales, así que <b>1 centavo (1 punto del precio)
+          = $10 por cada 1.000 nominales</b>. Si algún día tu bróker mostrara otra relación, corregí los dos
+          campos de arriba y la calculadora se reajusta sola.
+        </div>
+      </div>
+    </details>
+
+    <div class="foot">
+      Herramienta de apoyo, no una señal de entrada. El ATR cambia durante el día:
+      actualizalo en Configuración cuando la volatilidad se mueva mucho.
+    </div>
+  </div>
+  </div><!-- /riesgo-panel -->
+  </div><!-- /panel-riesgo -->
 
   <!-- Config Modal Brokers -->
   <div class="cau-modal-overlay" id="cauConfigModal">
@@ -2165,6 +2425,214 @@ ${lineaPlanilla}
       renderCaucionTabla();
       recalcCaucion();
     })();
+
+  /* ── Calculadora Riesgo AL30 ──────────────────────────────── */
+  (function(){
+    const $ = id => document.getElementById(id);
+    const KEY = 'al30_riesgo_v2';
+    const state = {
+      plazo:'CI', dir:'long', mult:'1.5',
+      entry:'', manualCent:'',
+      riesgo:1000, cantidad:1000, modo:'cantidad', atrCI:85.72, atr24:82.32, calNom:1000, calVal:10, com:0.01
+    };
+    let last=null, log=[];
+
+    function load(){
+      try{ const s=JSON.parse(localStorage.getItem(KEY)||'{}'); Object.assign(state,s); }catch(e){}
+    }
+    let saveT;
+    function save(){
+      localStorage.setItem(KEY, JSON.stringify(state));
+      const p=$('savePill'); p.classList.add('show');
+      clearTimeout(saveT); saveT=setTimeout(()=>p.classList.remove('show'),1100);
+    }
+
+    const fmtN = n => n.toLocaleString('es-AR');
+    const fmtMoney = n => '$'+Math.round(n).toLocaleString('es-AR');
+    const fmtPx = n => n.toLocaleString('es-AR',{maximumFractionDigits:0});
+
+    function atrActual(){ return state.plazo==='CI' ? Number(state.atrCI) : Number(state.atr24); }
+
+    function stopCentavos(){
+      if(state.mult==='manual') return Number(state.manualCent)||0;
+      return atrActual() * Number(state.mult);
+    }
+
+    function calc(){
+      const entry = Number(state.entry);
+      const stopC = stopCentavos();
+      const valPorNom = Number(state.calVal) / Number(state.calNom);
+      const riesgo = Number(state.riesgo);
+      const warn = $('warn');
+
+      $('atrLbl').textContent = '(ATR '+state.plazo+' = '+atrActual().toLocaleString('es-AR')+' c)';
+
+      const sizeInput = state.modo==='cantidad' ? Number(state.cantidad) : riesgo;
+      if(!entry || !stopC || !valPorNom || !sizeInput){
+        ['nominales','stopCentOut','stopLvlOut','lossOut','montoOut','comOut','beOut','t1','t2','t3','t1p','t2p','t3p']
+          .forEach(id=>$(id).textContent='—');
+        warn.classList.remove('show');
+        last=null; const _rb=$('regBtn'); if(_rb)_rb.disabled=true; return;
+      }
+
+      let nomRound;
+      if(state.modo==='cantidad'){
+        nomRound = Math.max(0, Math.round(Number(state.cantidad)));
+      } else {
+        nomRound = Math.max(0, Math.round((riesgo/(stopC*valPorNom))/10)*10);
+      }
+      const lossReal = nomRound * stopC * valPorNom;
+      const monto = nomRound * entry / 100;
+      const sign = state.dir==='long' ? -1 : 1;
+      const stopLvl = entry + sign * stopC;
+      last = {entry, stopC:Math.round(stopC), stopLvl, nominales:nomRound, lossReal, plazo:state.plazo, dir:state.dir};
+      { const rb=$('regBtn'); if(rb) rb.disabled = !(nomRound>0); }
+
+      $('nominales').textContent = fmtN(nomRound);
+      $('stopCentOut').textContent = Math.round(stopC).toLocaleString('es-AR')+' c';
+      $('stopLvlOut').textContent = fmtPx(stopLvl);
+      $('lossOut').textContent = fmtMoney(lossReal);
+      $('montoOut').textContent = fmtMoney(monto);
+      const com=Number(state.com)||0, comRT=2*(com/100)*monto;
+      const beCent=(nomRound>0&&valPorNom>0)?comRT/(nomRound*valPorNom):0;
+      $('comOut').textContent = fmtMoney(comRT);
+      $('beOut').textContent = Math.ceil(beCent).toLocaleString('es-AR')+' c';
+
+      [[1,'t1','t1p'],[2,'t2','t2p'],[3,'t3','t3p']].forEach(([r,idPx,idPz])=>{
+        const lvl = entry - sign * (stopC*r);
+        const gain = nomRound * (stopC*r) * valPorNom;
+        $(idPx).textContent = fmtPx(lvl);
+        $(idPz).textContent = '+'+fmtMoney(gain).slice(1);
+      });
+
+      const ratio = stopC / atrActual();
+      if(ratio < 1){
+        warn.textContent = 'Ojo: tu stop ('+Math.round(stopC)+' c) es '+ratio.toFixed(2)+
+          '× el ATR. Está dentro del ruido de una vela normal — alto riesgo de que te saque sin que tu lectura falle.';
+        warn.classList.add('show');
+      } else { warn.classList.remove('show'); }
+    }
+
+    function bindToggle(wrapId, key){
+      $(wrapId).querySelectorAll('button').forEach(b=>{
+        b.addEventListener('click',()=>{
+          $(wrapId).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+          b.classList.add('on'); state[key]=b.dataset.v; save(); calc();
+        });
+      });
+    }
+    bindToggle('plazo','plazo');
+    bindToggle('dir','dir');
+    $('modo').querySelectorAll('button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        $('modo').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on'); state.modo=b.dataset.v;
+        $('cantidadRow').style.display = state.modo==='cantidad'?'flex':'none';
+        $('riesgoRow').style.display = state.modo==='riesgo'?'flex':'none';
+        save(); calc();
+      });
+    });
+
+    $('mults').querySelectorAll('button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        $('mults').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on'); state.mult=b.dataset.m;
+        $('manualRow').style.display = state.mult==='manual' ? 'flex':'none';
+        save(); calc();
+      });
+    });
+
+    function bindInput(id,key,num){
+      $(id).addEventListener('input',()=>{ state[key]= num? $(id).value : $(id).value; save(); calc(); });
+    }
+    ['entry','manualCent'].forEach(id=>bindInput(id,id,false));
+    ['riesgo','cantidad','atrCI','atr24','calNom','calVal','com'].forEach(id=>bindInput(id,id,true));
+
+    function applyUI(){
+      $('entry').value = state.entry;
+      $('manualCent').value = state.manualCent;
+      $('riesgo').value = state.riesgo;
+      $('cantidad').value = state.cantidad;
+      $('atrCI').value = state.atrCI;
+      $('atr24').value = state.atr24;
+      $('calNom').value = state.calNom;
+      $('calVal').value = state.calVal;
+      $('com').value = state.com;
+      function setT(wrapId,val){ $(wrapId).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===val)); }
+      setT('plazo',state.plazo); setT('dir',state.dir); setT('modo',state.modo);
+      $('cantidadRow').style.display = state.modo==='cantidad'?'flex':'none';
+      $('riesgoRow').style.display = state.modo==='riesgo'?'flex':'none';
+      $('mults').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===state.mult));
+      $('manualRow').style.display = state.mult==='manual' ? 'flex':'none';
+      $('dir').querySelectorAll('button').forEach(b=>{ if(b.dataset.v==='long')b.classList.add('long'); else b.classList.add('short'); });
+    }
+
+    const LKEY='al30_log_v1';
+    function saveLog(){ try{ localStorage.setItem(LKEY, JSON.stringify(log)); }catch(e){} }
+    function valNom(){ return Number(state.calVal)/Number(state.calNom); }
+    const p2=n=>(n<10?'0':'')+n;
+
+    function addOrder(){
+      if(!last || !last.nominales) return;
+      const d=new Date();
+      log.unshift({ id:Date.now(),
+        fecha:p2(d.getDate())+'/'+p2(d.getMonth()+1), hora:p2(d.getHours())+':'+p2(d.getMinutes()),
+        plazo:last.plazo, dir:last.dir, entry:last.entry, stop:last.stopLvl,
+        nominales:last.nominales, riesgo:Math.round(last.lossReal), exit:null, pnl:null });
+      saveLog(); renderLog();
+    }
+    function closeOrder(id,val){
+      const o=log.find(x=>x.id===id), ex=Number(val); if(!o||!ex) return;
+      const sign=o.dir==='long'?1:-1;
+      o.exit=ex; o.pnl=o.nominales*(ex-o.entry)*sign*valNom();
+      saveLog(); renderLog();
+    }
+    function delOrder(id){ log=log.filter(x=>x.id!==id); saveLog(); renderLog(); }
+    function reopenOrder(id){ const o=log.find(x=>x.id===id); if(!o)return; o.pnl=null; saveLog(); renderLog(); }
+
+    function renderLog(){
+      const list=$('logList'), closed=log.filter(o=>o.pnl!==null);
+      const pnl=closed.reduce((s,o)=>s+o.pnl,0), wins=closed.filter(o=>o.pnl>0).length;
+      $('sumCount').textContent=log.length;
+      $('sumOpen').textContent=log.length-closed.length;
+      const sp=$('sumPnl'); sp.textContent=(pnl<0?'-$':'$')+Math.abs(Math.round(pnl)).toLocaleString('es-AR');
+      sp.className='v '+(pnl>0?'green':pnl<0?'red':'');
+      $('sumWin').textContent=closed.length?wins+'/'+closed.length:'—';
+      $('logDate').textContent=log.length?log[0].fecha:'';
+      { const openO=log.filter(o=>o.pnl===null); let ph='';
+        ['long','short'].forEach(d=>{ const g=openO.filter(o=>o.dir===d); if(!g.length)return;
+          const tn=g.reduce((s,o)=>s+o.nominales,0), ae=g.reduce((s,o)=>s+o.entry*o.nominales,0)/tn;
+          const cm=Number(state.com)||0, beC=Math.ceil(2*cm*ae/100), bs=d==='long'?ae+beC:ae-beC;
+          ph+='<div class="posbox '+d+'"><div class="postop"><span class="badge '+d+'">'+(d==='long'?'LONG':'SHORT')+'</span> <b>'+tn.toLocaleString('es-AR')+'</b> nom &middot; entrada prom <b>'+fmtPx(ae)+'</b></div><div class="posstop">Stop único de toda la posición: en ganancia, movelo a <b>'+fmtPx(bs)+'</b> y ya no podés perder (cubre costos).</div></div>';
+        });
+        $('rPosBox').innerHTML=ph;
+      }
+      if(!log.length){ list.innerHTML='<div class="emptylog">Todavía no registraste órdenes.<br>Calculá una arriba y tocá "Registrar esta orden".</div>'; return; }
+      list.innerHTML=log.map(o=>{
+        const res = o.pnl!==null
+          ? '<div class="res '+(o.pnl>=0?'win':'loss')+'"><span>Cerrada @ '+fmtPx(o.exit)+' <button class="editb" data-edit="'+o.id+'" title="Editar salida">✎</button></span><span>'+(o.pnl<0?'-$':'+$')+Math.abs(Math.round(o.pnl)).toLocaleString('es-AR')+'</span></div>'
+          : '<div class="close"><input type="number" inputmode="numeric" placeholder="precio de salida" value="'+(o.exit!=null?o.exit:'')+'" data-close="'+o.id+'"><button data-closebtn="'+o.id+'">Cerrar</button></div>';
+        return '<div class="entry"><div class="top"><span class="badge '+o.dir+'">'+(o.dir==='long'?'LONG':'SHORT')+'</span><span class="plazo">'+o.plazo+'</span><span class="time">'+o.hora+'</span><button class="del" data-del="'+o.id+'">✕</button></div>'+
+          '<div class="det"><span>Entrada <b>'+fmtPx(o.entry)+'</b></span><span>Stop <b>'+fmtPx(o.stop)+'</b></span><span><b>'+o.nominales.toLocaleString('es-AR')+'</b> nom.</span><span>Riesgo <b>$'+o.riesgo.toLocaleString('es-AR')+'</b></span></div>'+res+'</div>';
+      }).join('');
+      list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delOrder(Number(b.dataset.del)));
+      list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>reopenOrder(Number(b.dataset.edit)));
+      list.querySelectorAll('[data-closebtn]').forEach(b=>b.onclick=()=>{
+        const inp=list.querySelector('[data-close="'+b.dataset.closebtn+'"]'); closeOrder(Number(b.dataset.closebtn), inp.value);
+      });
+    }
+
+    $('regBtn').addEventListener('click', addOrder);
+    let clrArm=false;
+    $('clearLog').addEventListener('click',()=>{ const b=$('clearLog');
+      if(!clrArm){ clrArm=true; b.textContent='Tocá de nuevo para confirmar'; b.classList.add('armed');
+        setTimeout(()=>{clrArm=false;b.textContent='Vaciar registro';b.classList.remove('armed');},3000); return; }
+      log=[]; saveLog(); renderLog(); clrArm=false; b.textContent='Vaciar registro'; b.classList.remove('armed');
+    });
+
+    try{ log=JSON.parse(localStorage.getItem(LKEY)||'[]'); }catch(e){ log=[]; }
+    load(); applyUI(); calc(); renderLog();
+  })();
   </script>
 </body>
 </html>
