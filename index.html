@@ -2603,7 +2603,7 @@ ${lineaPlanilla}
         ['long','short'].forEach(d=>{ const g=openO.filter(o=>o.dir===d); if(!g.length)return;
           const tn=g.reduce((s,o)=>s+o.nominales,0), ae=g.reduce((s,o)=>s+o.entry*o.nominales,0)/tn;
           const cm=Number(state.com)||0, beC=Math.ceil(2*cm*ae/100), bs=d==='long'?ae+beC:ae-beC;
-          ph+='<div class="posbox '+d+'"><div class="postop"><span class="badge '+d+'">'+(d==='long'?'LONG':'SHORT')+'</span> <b>'+tn.toLocaleString('es-AR')+'</b> nom &middot; entrada prom <b>'+fmtPx(ae)+'</b></div><div class="posstop">Stop único de toda la posición: en ganancia, movelo a <b>'+fmtPx(bs)+'</b> y ya no podés perder (cubre costos).</div></div>';
+          ph+='<div class="posbox '+d+'"><div class="postop"><span class="badge '+d+'">'+(d==='long'?'LONG':'SHORT')+'</span> <b>'+tn.toLocaleString('es-AR')+'</b> nom &middot; entrada prom <b>'+fmtPx(ae)+'</b></div><div class="posstop">Stop de la posición. Recién cuando el precio se movió a tu favor y estás EN GANANCIA, movelo a <b>'+fmtPx(bs)+'</b> y ya no podés perder (cubre costos). Antes no: a este nivel te sacaría enseguida.</div></div>';
         });
         $('rPosBox').innerHTML=ph;
       }
