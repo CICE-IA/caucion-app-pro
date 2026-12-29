@@ -344,6 +344,9 @@
     .riesgo-panel .del{color:var(--r-muted);font-size:14px;padding:0 2px;line-height:1}
     .riesgo-panel .editb{color:var(--r-accent);font-size:13px;padding:0 4px}
     .riesgo-panel .emptylog{color:var(--r-muted);font-size:12.5px;text-align:center;padding:14px 4px;line-height:1.5}
+    .riesgo-panel .expBtn{width:100%;margin-top:10px;background:var(--r-accent);color:#fff;border-radius:10px;padding:11px;font-size:13px;font-weight:600}
+    .riesgo-panel .expmsg{font-size:11.5px;color:var(--r-muted);text-align:center;margin:6px 0 2px;min-height:1px}
+    .riesgo-panel .expmsg.ok{color:var(--r-green)}
     .riesgo-panel .clearBtn{width:100%;margin-top:4px;background:transparent;border:1px solid var(--r-line);color:var(--r-muted);border-radius:9px;padding:9px;font-size:12px}
     .riesgo-panel .clearBtn.armed{border-color:var(--r-red);color:var(--r-red)}
     .riesgo-panel .costs{margin-top:12px;border:1px solid var(--r-line);border-radius:10px;overflow:hidden}
@@ -834,6 +837,8 @@
         <div><span class="k">Aciertos</span><span id="sumWin">—</span></div>
       </div>
       <div id="logList"></div>
+      <button class="expBtn" id="exportBtn">⤓ Exportar JSON (para importar en tu otro programa)</button>
+      <div id="exportMsg" class="expmsg"></div>
       <button class="clearBtn" id="clearLog">Vaciar registro</button>
     </div>
 
@@ -2629,6 +2634,37 @@ ${lineaPlanilla}
         setTimeout(()=>{clrArm=false;b.textContent='Vaciar registro';b.classList.remove('armed');},3000); return; }
       log=[]; saveLog(); renderLog(); clrArm=false; b.textContent='Vaciar registro'; b.classList.remove('armed');
     });
+
+    // ---- exportar JSON para el otro programa
+    let downloadsCap=null;
+    if(window.claude && claude.use){ claude.use('downloads').then(d=>{downloadsCap=d;}).catch(()=>{}); }
+    function buildExport(){
+      const com=Number(state.com)||0, ops=[];
+      [...log].reverse().forEach(o=>{
+        const N=o.nominales, buy=o.dir==='long';
+        const oT=buy?'compra':'venta';
+        const oN=N*o.entry/100*(oT==='compra'?(1+com/100):(1-com/100));
+        ops.push({id:o.id,fecha:new Date(o.id).toISOString(),tipo:oT,instrumento:'bono',tratamiento:'auto',precio:o.entry,VN:N,neto:oN});
+        if(o.exit!=null && o.pnl!=null){
+          const cT=buy?'venta':'compra';
+          const cN=N*o.exit/100*(cT==='compra'?(1+com/100):(1-com/100));
+          ops.push({id:o.id+1,fecha:new Date(o.id+1000).toISOString(),tipo:cT,instrumento:'bono',tratamiento:'auto',precio:o.exit,VN:N,neto:cN});
+        }
+      });
+      return {version:1,fechaExportacion:new Date().toISOString(),operaciones:ops};
+    }
+    function expMsg(t,ok){ const m=$('exportMsg'); m.textContent=t; m.className='expmsg'+(ok?' ok':''); }
+    async function exportJSON(){
+      if(!log.length){ expMsg('No hay órdenes para exportar.',false); return; }
+      const json=JSON.stringify(buildExport(),null,2);
+      const fn='ordenes_AL30_'+new Date().toISOString().slice(0,10)+'.json';
+      if(downloadsCap){
+        try{ await downloadsCap.save({filename:fn,data:json}); expMsg('Archivo descargado ✓',true); return; }catch(e){}
+      }
+      try{ await navigator.clipboard.writeText(json); expMsg('Copiado al portapapeles ✓ — pegalo en un archivo .json',true); }
+      catch(e){ expMsg('No se pudo descargar ni copiar. Probá de nuevo.',false); }
+    }
+    $('exportBtn').addEventListener('click', exportJSON);
 
     try{ log=JSON.parse(localStorage.getItem(LKEY)||'[]'); }catch(e){ log=[]; }
     load(); applyUI(); calc(); renderLog();
