@@ -837,7 +837,7 @@
         <div><span class="k">Aciertos</span><span id="sumWin">—</span></div>
       </div>
       <div id="logList"></div>
-      <button class="expBtn" id="exportBtn">⤓ Exportar JSON (para importar en tu otro programa)</button>
+      <button class="expBtn" id="exportBtn">⤓ Exportar JSON → importar en Trading</button>
       <div id="exportMsg" class="expmsg"></div>
       <button class="clearBtn" id="clearLog">Vaciar registro</button>
     </div>
@@ -2659,10 +2659,18 @@ ${lineaPlanilla}
       const json=JSON.stringify(buildExport(),null,2);
       const fn='ordenes_AL30_'+new Date().toISOString().slice(0,10)+'.json';
       if(downloadsCap){
-        try{ await downloadsCap.save({filename:fn,data:json}); expMsg('Archivo descargado ✓',true); return; }catch(e){}
+        try{ await downloadsCap.save({filename:fn,data:json}); expMsg('Archivo descargado ✓ — importalo en Trading con "Importar respaldo"',true); return; }catch(e){}
       }
-      try{ await navigator.clipboard.writeText(json); expMsg('Copiado al portapapeles ✓ — pegalo en un archivo .json',true); }
-      catch(e){ expMsg('No se pudo descargar ni copiar. Probá de nuevo.',false); }
+      try{
+        const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob); a.download=fn; a.click();
+        URL.revokeObjectURL(a.href);
+        expMsg('Archivo descargado ✓ — importalo en Trading con "Importar respaldo"',true);
+      } catch(e){
+        try{ await navigator.clipboard.writeText(json); expMsg('Copiado al portapapeles ✓ — pegalo en un archivo .json',true); }
+        catch(e2){ expMsg('No se pudo descargar ni copiar. Probá de nuevo.',false); }
+      }
     }
     $('exportBtn').addEventListener('click', exportJSON);
 
